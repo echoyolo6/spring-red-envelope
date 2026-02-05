@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>春节人情账计算器 🧧</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="festival-header">
+            <div class="lantern lantern-left"></div>
+            <h1 class="main-title">
+                <span class="title-icon">🧧</span>
+                春节人情账计算器
+                <span class="title-icon">🧧</span>
+            </h1>
+            <div class="lantern lantern-right"></div>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="record">📝 记录</button>
+            <button class="tab-btn" data-tab="statistics">📊 统计</button>
+            <button class="tab-btn" data-tab="comparison">📈 对比</button>
+            <button class="tab-btn" data-tab="suggestion">💡 回礼建议</button>
+        </nav>
+
+        <main>
+            <!-- 记录页面 -->
+            <section id="record" class="tab-content active">
+                <div class="card">
+                    <h2 class="card-title">📝 记录红包</h2>
+                    <form id="recordForm" class="record-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="type">类型</label>
+                                <select id="type" required>
+                                    <option value="receive">🔴 收入</option>
+                                    <option value="give">🔵 支出</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="amount">金额（元）</label>
+                                <input type="number" id="amount" placeholder="请输入金额" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="target">对象</label>
+                                <input type="text" id="target" placeholder="例如：张三、李四" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="relationship">关系</label>
+                                <select id="relationship" required>
+                                    <option value="直系亲属">直系亲属（权重：5）</option>
+                                    <option value="近亲">近亲（权重：4）</option>
+                                    <option value="远亲">远亲（权重：3）</option>
+                                    <option value="朋友">朋友（权重：3）</option>
+                                    <option value="同事">同事（权重：2）</option>
+                                    <option value="其他">其他（权重：1）</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="year">年份</label>
+                                <select id="year" required>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="note">备注</label>
+                                <input type="text" id="note" placeholder="可选备注">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit">🧧 保存记录</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">📋 最近记录</h2>
+                    <div id="recentRecords" class="records-list"></div>
+                    <button id="viewAllRecords" class="btn-secondary">查看全部记录</button>
+                </div>
+            </section>
+
+            <!-- 统计页面 -->
+            <section id="statistics" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">📊 总体统计</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item stat-income">
+                            <div class="stat-value" id="totalReceive">¥0</div>
+                            <div class="stat-label">总收入</div>
+                        </div>
+                        <div class="stat-item stat-expense">
+                            <div class="stat-value" id="totalGive">¥0</div>
+                            <div class="stat-label">总支出</div>
+                        </div>
+                        <div class="stat-item stat-balance">
+                            <div class="stat-value" id="balance">¥0</div>
+                            <div class="stat-label">净收支</div>
+                        </div>
+                        <div class="stat-item stat-count">
+                            <div class="stat-value" id="totalCount">0</div>
+                            <div class="stat-label">记录数</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">👥 各对象收支明细</h2>
+                    <div id="personStats" class="person-stats"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">🎯 关系分布</h2>
+                    <div id="relationshipChart" class="relationship-chart"></div>
+                </div>
+            </section>
+
+            <!-- 对比页面 -->
+            <section id="comparison" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">📈 往年对比</h2>
+                    <div class="comparison-controls">
+                        <select id="compareYear1"></select>
+                        <span class="vs-text">VS</span>
+                        <select id="compareYear2"></select>
+                    </div>
+                    <div id="comparisonResult" class="comparison-result"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">📊 年度趋势</h2>
+                    <div id="yearlyTrend" class="yearly-trend"></div>
+                </div>
+            </section>
+
+            <!-- 回礼建议页面 -->
+            <section id="suggestion" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">💡 回礼建议</h2>
+                    <div class="form-group">
+                        <label for="suggestionTarget">选择对象</label>
+                        <select id="suggestionTarget">
+                            <option value="">请选择对象</option>
+                        </select>
+                    </div>
+                    <div id="suggestionResult" class="suggestion-result"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">⚖️ 关系权重说明</h2>
+                    <div class="weight-explanation">
+                        <div class="weight-item">
+                            <span class="weight-label">直系亲属</span>
+                            <span class="weight-value">权重 5</span>
+                            <span class="weight-desc">父母、配偶、子女等</span>
+                        </div>
+                        <div class="weight-item">
+                            <span class="weight-label">近亲</span>
+                            <span class="weight-value">权重 4</span>
+                            <span class="weight-desc">兄弟姐妹、祖父母等</span>
+                        </div>
+                        <div class="weight-item">
+                            <span class="weight-label">远亲</span>
+                            <span class="weight-value">权重 3</span>
+                            <span class="weight-desc">表亲、堂亲等</span>
+                        </div>
+                        <div class="weight-item">
+                            <span class="weight-label">朋友</span>
+                            <span class="weight-value">权重 3</span>
+                            <span class="weight-desc">好友、闺蜜等</span>
+                        </div>
+                        <div class="weight-item">
+                            <span class="weight-label">同事</span>
+                            <span class="weight-value">权重 2</span>
+                            <span class="weight-desc">工作伙伴等</span>
+                        </div>
+                        <div class="weight-item">
+                            <span class="weight-label">其他</span>
+                            <span class="weight-value">权重 1</span>
+                            <span class="weight-desc">一般关系等</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 全部记录弹窗 -->
+        <div id="allRecordsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>📋 全部记录</h3>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div id="allRecordsList" class="records-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
